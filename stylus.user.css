@@ -4,7 +4,7 @@
 @homepageURL    https://github.com/Richieee-0006/PoStag-ujep
 @supportURL     https://github.com/Richieee-0006/PoStag-ujep/issues
 @updateURL      https://raw.githubusercontent.com/Richieee-0006/PoStag-ujep/main/stylus.user.css
-@version        2.4.1
+@version        2.4.2
 @description    Tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance, mobilní podpora) s přepínačem palet, akcentu a barvy odkazů pro IS/STAG na UJEP
 @author         Richieee-0006
 @license        MIT
@@ -3249,7 +3249,17 @@ div.gpv-form-block-2-1e-pred-X {
     color: #fff !important;
 }
 
-/* Čitelné lomítko a počet kreditů v buňkách předmětů */
+/* Čitelné lomítko, jednořádkové zarovnání a stavový proužek v buňkách předmětů (Vizualizace & Grafický předzápis) */
+td[class*="gpv-pred-typ-"] {
+    white-space: nowrap !important;
+}
+
+td[class*="gpv-pred-typ-"] > div {
+    display: inline-block !important;
+    float: none !important;
+    vertical-align: middle !important;
+}
+
 td[class*="gpv-pred-typ-"] div span {
     color: var(--s-sub0) !important;
 }
@@ -3257,34 +3267,41 @@ td[class*="gpv-pred-typ-"] div span {
 td[class*="gpv-pred-typ-"] div.gpv-predstav-def3 {
     color: var(--s-sub1) !important;
     border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
-    padding: 1px 4px !important;
+    margin-left: 4px !important;
+    padding: 0 3px 0 4px !important;
     font-weight: 600 !important;
 }
 
-td[class*="gpv-pred-typ-"] .gpv-predstav-def-new {
+/* Nízká specifita (:where) pro výchozí šedý pruh, aby jej přepsaly stavové třídy níže */
+:where(td[class*="gpv-pred-typ-"] .gpv-predstav-def-new) {
     border-left: 6px solid rgba(255, 255, 255, 0.14) !important;
-    border-radius: 1px !important;
-    margin-right: 3px !important;
+    border-radius: 2px !important;
+    margin-right: 4px !important;
 }
 
+td[class*="gpv-pred-typ-"] .gpv-predstav-def-new.gpv-predstav-abs-brd-new,
 .gpv-predstav-abs-brd-new {
     border-left: 6px solid var(--s-green) !important;
 }
 
+td[class*="gpv-pred-typ-"] .gpv-predstav-def-new.gpv-predstav-nespl-brd-new,
 .gpv-predstav-nespl-brd-new {
     border-left: 6px solid var(--s-red) !important;
 }
 
+td[class*="gpv-pred-typ-"] .gpv-predstav-def-new.gpv-predstav-akt-brd-new,
 .gpv-predstav-akt-brd-new {
     border-left: 6px solid var(--s-peach) !important;
 }
 
+td[class*="gpv-pred-typ-"] .gpv-predstav-def-new.gpv-predstav-zaps-brd-new,
 .gpv-predstav-zaps-brd-new {
-    border-left: 6px solid var(--s-mauve) !important;
+    border-left: 6px solid #c084fc !important;
 }
 
+td[class*="gpv-pred-typ-"] .gpv-predstav-def-new.gpv-predstav-vybr-brd-new,
 .gpv-predstav-vybr-brd-new {
-    border-left: 6px solid var(--s-blue) !important;
+    border-left: 6px solid var(--s-teal) !important;
 }
 
 /* Indikátory předmětů bez rozvrhu a plně obsazených předmětů */
