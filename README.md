@@ -16,7 +16,7 @@ Klidný tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance) s vestavěn�
 | **Layout & Prohlížení** | Odstraněné vnořené rámečky portletů (jen 1 čistá karta), čisté tabulky bez podtrhávání kódů předmětů a 13 vektorových Lucide ikon v rozcestníku Prohlížení. |
 | **Rozvrh** | Opravený výpočet šířek v režimu *Combined*, pevně ukotvená patička vyučujících na spodní hraně každé buňky a sjednocená levá hierarchie štítků (`P·`/`C·`/`S·`/`Z·`) s `tabular-nums`. |
 | **Předzápis & Tabulky** | 16barevná paleta akcí, zebra řádkování, stavy plateb, výsledků studia, žádostí (`S048`) a konzultací (`S110`). |
-| **Responzivita** | Přizpůsobení pro menší monitory (`< 1200px`) a transformace tabulek na karty pro mobily (`< 768px`). |
+| **Responzivita & Mobily (v2.4)** | Přizpůsobení pro menší monitory (`< 1200px`), plná mobilní podpora (`<= 768px` / `<= 640px`): stohovaný layout bez horizontálního přetečení, scrollovatelný rozvrh s kompaktním sloupcem dnů, skládání formulářů, 40px dotykové cíle a `safe-area-inset-bottom`. |
 
 ## Přepínač palet (Theme Picker)
 
@@ -37,8 +37,14 @@ V rozšíření **Stylus** klikni u `PoStag-ujep` na ikonu ozubeného kola (**�
 
 ## Instalace
 
-1. Nainstaluj rozšíření **Stylus** pro [Firefox](https://addons.mozilla.org/cs/firefox/addon/styl-us/) nebo [Chromium](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne).
-2. Otevři [`stylus.user.css`](https://raw.githubusercontent.com/Richieee-0006/PoStag-ujep/main/stylus.user.css) (Stylus rovnou nabídne přímou instalaci a automatické aktualizace), případně zkopíruj obsah souboru do nového stylu pro URL začínající na `https://portal.ujep.cz/`.
+### Desktop (Firefox & Chromium)
+1. Nainstaluj rozšíření **Stylus** pro [Firefox](https://addons.mozilla.org/cs/firefox/addon/styl-us/) nebo [Chromium / Chrome / Vivaldi / Brave / Edge (MV3)](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne).
+2. Otevři [`stylus.user.css`](https://raw.githubusercontent.com/Richieee-0006/PoStag-ujep/main/stylus.user.css) (Stylus rovnou nabídne přímou instalaci, přepínač palet a automatické aktualizace), případně zkopíruj obsah souboru do nového stylu pro URL začínající na `https://portal.ujep.cz/`.
+
+### Telefon (Android – Vivaldi / Chromium s podporou rozšíření)
+1. Ve **Vivaldi pro Android** (v8.3+, Chromium 128+) otevři [Stylus v Chrome Web Store](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne) a klepni na **Add to Vivaldi** (plná podpora Manifest V3, `@updateURL` i Theme Pickeru).
+2. Otevři [`stylus.user.css`](https://raw.githubusercontent.com/Richieee-0006/PoStag-ujep/main/stylus.user.css) a potvrď **Install style**.
+3. Pro prohlížeče/rozšíření bez podpory UserCSS (`@-moz-document`, např. Custom Style Script nebo Stylebot) je u každého releasu přiložen i čistý soubor `postag-chromium-plain.css`.
 
 ## Konfigurace
 
