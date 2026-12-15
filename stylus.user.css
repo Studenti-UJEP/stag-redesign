@@ -4,8 +4,8 @@
 @homepageURL    https://github.com/Richieee-0006/PoStag-ujep
 @supportURL     https://github.com/Richieee-0006/PoStag-ujep/issues
 @updateURL      https://raw.githubusercontent.com/Richieee-0006/PoStag-ujep/main/stylus.user.css
-@version        2.3.2
-@description    Tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance) s přepínačem palet, akcentu a barvy odkazů pro IS/STAG na UJEP
+@version        2.4.0
+@description    Tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance, mobilní podpora) s přepínačem palet, akcentu a barvy odkazů pro IS/STAG na UJEP
 @author         Richieee-0006
 @license        MIT
 @preprocessor   uso
@@ -5004,9 +5004,17 @@ ul.ui-menu,
 
 /* Mobilní zobrazení (<= 768px) */
 @media screen and (max-width: 768px) {
+    html,
+    body {
+        overflow-x: clip !important;
+        -webkit-text-size-adjust: 100% !important;
+    }
+
     .app_content,
     #app_content {
         margin-top: 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
     }
 
     .hideForMobile,
@@ -5021,21 +5029,36 @@ ul.ui-menu,
         width: 100% !important;
     }
 
+    .app_page_multi {
+        flex-direction: column !important;
+    }
+
     .app_page_multi,
     .app_page_single,
     .portlet-container {
         padding: 8px !important;
         gap: 10px !important;
+        max-width: 100% !important;
     }
 
-    .app_portlet_frame_in {
-        margin-bottom: 14px !important;
+    .app_page_menu,
+    aside.side-nav {
+        position: static !important;
+        flex: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .app_portlet_frame_in,
+    .app_portlet_frame_out {
+        margin-bottom: 12px !important;
+        max-width: 100% !important;
     }
 
     .app_portlet_head_title,
     .app_portlet_head_icons,
     .portlet-header {
-        padding: 10px 14px !important;
+        padding: 10px 12px !important;
     }
 
     .app_portlet_coat,
@@ -5043,6 +5066,86 @@ ul.ui-menu,
     .text-bg-light.portlet,
     .portlet-content-with-top-nav {
         padding: 10px 12px !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    /* Horizontální scroll uvnitř kontejneru pro široké tabulky a rozvrh */
+    .rozvrhDiv,
+    .table-responsive,
+    form.prohlizeniEntitaFormMain {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    /* Kompaktnější lepivý sloupec dnů a čitelné buňky rozvrhu na mobilu */
+    td.rozvrhLeftHeadingDenName {
+        min-width: 48px !important;
+        max-width: 56px !important;
+        width: 52px !important;
+        padding: 6px 4px !important;
+        font-size: 0.75rem !important;
+        white-space: nowrap !important;
+    }
+
+    .rozvrhCasRadaHodina {
+        font-size: 0.72rem !important;
+        padding: 4px 3px !important;
+    }
+
+    .rozvrhItemLine {
+        font-size: 0.76rem !important;
+    }
+
+    .rozvrhItemLinePoznamka .rozvrhPoznamkaPopup,
+    .rozvrhNotePopover {
+        max-width: min(260px, 72vw) !important;
+    }
+
+    /* Kompaktnější mobilní modální navigace */
+    #mobile_nav_menu {
+        padding-top: 64px !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    }
+
+    #mobile_nav_menu .modal-content {
+        max-height: calc(100dvh - 80px) !important;
+    }
+
+    #mobile_nav_menu .modal-body {
+        max-height: calc(100dvh - 84px) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    /* Dotyková ergonomie a prevence auto-zoomu ve formulářích */
+    #mobile_menu_display_btn,
+    .app_header_right a,
+    .app_header_right button,
+    #mobile_nav_menu_toplinks ul li a,
+    #mobile_nav_menu_accordion a,
+    button,
+    input[type="submit"],
+    input[type="button"] {
+        min-block-size: 40px !important;
+        touch-action: manipulation;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+        font-size: max(16px, 1rem) !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
     }
 
     .rozvrhFiltrForm.form-small-inline .prohlizeniEntitaFormMain > .pull-left {
@@ -5088,6 +5191,53 @@ ul.ui-menu,
         font-size: 11px !important;
         color: var(--s-sub0) !important;
         font-weight: 500 !important;
+    }
+
+    .app_footer,
+    footer {
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+
+/* Úzké displeje telefonů (<= 640px): skládání širokých formulářových tabulek pod sebe */
+@media screen and (max-width: 640px) {
+    table.xg_stag_formTable,
+    table.xg_stag_formTable tbody,
+    table.xg_stag_formTable tr,
+    table.xg_stag_formTable td.formLineT,
+    table.xg_stag_formTable td.formLineC {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    table.xg_stag_formTable tr {
+        padding: 6px 0 !important;
+        border-bottom: 1px solid var(--s-s0) !important;
+    }
+
+    table.xg_stag_formTable td.formLineT {
+        padding: 2px 0 4px !important;
+        font-weight: 500 !important;
+        text-align: left !important;
+    }
+
+    table.xg_stag_formTable td.formLineC {
+        padding: 2px 0 6px !important;
+    }
+}
+
+/* Dotyková zařízení: potlačení zpoždění klepnutí a komfortní focus */
+@media (pointer: coarse) {
+    a,
+    button,
+    summary,
+    label,
+    select,
+    input[type="checkbox"],
+    input[type="radio"] {
+        touch-action: manipulation;
     }
 }
 }
