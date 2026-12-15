@@ -4,7 +4,7 @@
 @homepageURL    https://github.com/Richieee-0006/PoStag-ujep
 @supportURL     https://github.com/Richieee-0006/PoStag-ujep/issues
 @updateURL      https://raw.githubusercontent.com/Richieee-0006/PoStag-ujep/main/stylus.user.css
-@version        2.4.0
+@version        2.4.1
 @description    Tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance, mobilní podpora) s přepínačem palet, akcentu a barvy odkazů pro IS/STAG na UJEP
 @author         Richieee-0006
 @license        MIT
@@ -5106,21 +5106,48 @@ ul.ui-menu,
         max-width: min(260px, 72vw) !important;
     }
 
-    /* Kompaktnější mobilní modální navigace */
+    /* Mobilní modální navigace: správný odstup pod fixní hlavičkou (#myAffix) a jedno čisté scrollování */
     #mobile_nav_menu {
-        padding-top: 64px !important;
+        padding-top: 60px !important;
         padding-bottom: env(safe-area-inset-bottom, 0px) !important;
     }
 
+    body:has(#myAffix input) #mobile_nav_menu {
+        padding-top: 100px !important;
+    }
+
+    #mobile_nav_menu .modal-dialog {
+        margin: 8px 12px 12px !important;
+    }
+
     #mobile_nav_menu .modal-content {
-        max-height: calc(100dvh - 80px) !important;
+        max-height: calc(100dvh - 80px - env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body:has(#myAffix input) #mobile_nav_menu .modal-content {
+        max-height: calc(100dvh - 120px - env(safe-area-inset-bottom, 0px)) !important;
     }
 
     #mobile_nav_menu .modal-body {
-        max-height: calc(100dvh - 84px) !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: hidden !important;
+    }
+
+    #mobile_nav_menu_toplinks {
+        flex: 0 0 auto !important;
+    }
+
+    #mobile_nav_menu_accordion {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
+        touch-action: pan-y;
+        padding-bottom: 16px !important;
     }
 
     /* Dotyková ergonomie a prevence auto-zoomu ve formulářích */
