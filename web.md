@@ -1,6 +1,6 @@
 # PoStag-ujep
 
-Dark UserCSS theme with a built-in **Stylus Theme Picker** (6 dark palettes + independent UI accent & link color selectors), WCAG 2.1 AA accessibility, and Modern Web Guidance architecture for the UJEP IS/STAG university portal (`portal.ujep.cz`).
+Dark UserCSS theme with a built-in **Stylus Theme Picker** (6 dark palettes + independent UI accent & link color selectors), WCAG 2.1 AA accessibility, and Modern Web Guidance architecture for the IS/STAG university portal. Developed on UJEP (`portal.ujep.cz`); activates on any STAG school via the shared `/portal/studium`, `/portal/logout` and `/StagPortletsJSR168` paths (e.g. `portal.upce.cz`).
 
 ## Key Features
 - **Built-in Stylus Theme Picker (`@preprocessor uso`):** Switch live between 6 curated palettes (`Graphite Mono`, `Warm Obsidian`, `Graphite Sage`, `Nord Slate`, `Catppuccin Mocha v2`, `Tokyo Night`) plus independent UI accent and link color overrides directly inside Stylus (`⚙️`).

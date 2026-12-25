@@ -1,11 +1,23 @@
-# PoStag-ujep
+# PoStag (PoStag-ujep)
 
-[![Target](https://img.shields.io/badge/target-portal.ujep.cz-dfb464?style=flat-square)](https://portal.ujep.cz/)
+[![Target](https://img.shields.io/badge/target-IS%2FSTAG_(UJEP%2C_UPCE%2C_...)-dfb464?style=flat-square)](#podporované-školy)
 [![Palette](https://img.shields.io/badge/palettes-6_Themes_%2B_Custom_Picker-19191c?style=flat-square)](#přepínač-palet-theme-picker)
 [![WCAG](https://img.shields.io/badge/a11y-WCAG_2.1_AA-52c48c?style=flat-square)](#přehled-úprav)
 [![Stylus](https://img.shields.io/badge/extension-Stylus-a8a8b2?style=flat-square)](https://add0n.com/stylus.html)
 
-Klidný tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance) s vestavěným **Stylus Theme Pickerem** (6 palet + samostatná volba barvy UI akcentu a odkazů) pro portál **IS/STAG na UJEP** (`portal.ujep.cz`).
+Klidný tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance) s vestavěným **Stylus Theme Pickerem** (6 palet + samostatná volba barvy UI akcentu a odkazů) pro portál **IS/STAG** (původně `portal.ujep.cz`, nově funguje na jakékoli škole provozující STAG, viz [Podporované školy](#podporované-školy)).
+
+## Podporované školy
+
+Styl se aktivuje podle cesty, kterou sdílí všechny instalace STAG (`/portal/studium…`, `/portal/logout`, `/StagPortletsJSR168/…`), takže nezáleží na doméně školy:
+
+| Škola | Doména | Stav |
+| :--- | :--- | :--- |
+| UJEP | `portal.ujep.cz` | Plně ověřeno (40 stránek, 6 palet, mobil, Gecko) |
+| Univerzita Pardubice | `portal.upce.cz` | Aktivuje se, veřejná stránka ověřena (stejný `XGui.css`); přihlášené stránky neověřeny |
+| Ostatní STAG školy (např. ZČU, OSU) | `portal.<škola>.cz` | Aktivuje se; vzhled po přihlášení neověřen, může vyžadovat drobné dolazení |
+
+Pokud tvoje škola používá jinou cestu nebo se styl neaktivuje: ve Stylus u `PoStag` klikni na **Upravit → Applies to** a přidej `URLs starting with` / `regexp` pro svou doménu. Chyby ve vzhledu na jiné škole hlas přes [Issues](https://github.com/Richieee-0006/PoStag-ujep/issues) s URL stránky a screenshotem.
 
 ## Přehled úprav
 

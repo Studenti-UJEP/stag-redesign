@@ -1,11 +1,11 @@
 /* ==UserStyle==
-@name           PoStag-ujep (Graphite v2)
+@name           PoStag (Graphite v2)
 @namespace      https://github.com/Richieee-0006/PoStag-ujep
 @homepageURL    https://github.com/Richieee-0006/PoStag-ujep
 @supportURL     https://github.com/Richieee-0006/PoStag-ujep/issues
 @updateURL      https://raw.githubusercontent.com/Richieee-0006/PoStag-ujep/main/stylus.user.css
-@version        2.5.1
-@description    Tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance, mobilní podpora) s přepínačem palet, akcentu a barvy odkazů pro IS/STAG na UJEP
+@version        2.6.0
+@description    Tmavý userstyle (Unslop, WCAG 2.1 AA, Modern Web Guidance, mobilní podpora) s přepínačem palet, akcentu a barvy odkazů pro IS/STAG (UJEP, Univerzita Pardubice a další školy na systému STAG)
 @author         Richieee-0006
 @license        MIT
 @preprocessor   uso
@@ -40,7 +40,7 @@
 }
 ==/UserStyle== */
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 1. PROMĚNNÉ, RESET, TYPOGRAFIE A GLOBÁLNÍ PŘEPISY === */
 :root {
     color-scheme: dark !important;
@@ -606,7 +606,7 @@ a.has-text.xg_ro_21 > span {
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 2. HLAVIČKA, VYHLEDÁVÁNÍ A NAVIGACE === */
 .app_header_wrapper,
 .mobile_header_wrapper,
@@ -1074,7 +1074,7 @@ aside.side-nav .nav-link.active,
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 3. KONTEJNERY, ROZLOŽENÍ A PORTLETY === */
 .app_page_content,
 .portlet-container {
@@ -1520,7 +1520,7 @@ main.z-epr-welcome {
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 4. KARTA STUDENTA, INFO LIŠTA A NOTIFIKACE === */
 #UserInfoG .fake-table,
 [id^="UserInfo"] .fake-table {
@@ -1921,7 +1921,7 @@ div.list-group-item > div[style*="float: right"] {
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 5. ROZVRH HODIN === */
 /* Zabránění roztažení nadřazených flex/tabulkových obalů nad 100 % šířky */
 .app_page_content :has(table.rozvrhMainTable),
@@ -2627,7 +2627,7 @@ td[class *= "rozvrhRoakSkin_"] > div.rozvrhItemLineNekonaSe:is(:hover, :focus-wi
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 6. TABULKY, PLATBY, VÝSLEDKY STUDIA A SUBPORTLETY === */
 table.xg_tab_c,
 table.xg_tab,
@@ -2984,7 +2984,7 @@ img[src*="StudiaImageServlet"] {
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 7. GRAFICKÝ PŘEDZÁPIS, VIZUALIZACE STUDIA, STUDIJNÍ PLÁN A SEGMENTY === */
 div.gpv-appcoat-tabContainer {
     border-bottom: 2px solid var(--s-s0) !important;
@@ -4127,7 +4127,7 @@ ul.lightbox {
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 8. FORMULÁŘE, VSTUPY, TLAČÍTKA, ZÁLOŽKY A STRÁNKOVÁNÍ === */
 .prohlizeniEntitaFormMain,
 .xg_pane,
@@ -4697,7 +4697,7 @@ span.prohlizeniEntitaSubdetailTabSelected {
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 9. HLÁŠKY, MODÁLNÍ OKNA, SYLABUS, NAŠEPTÁVAČ A PATIČKA === */
 div.xg_msgFromServerInfo,
 .alert-info,
@@ -5197,7 +5197,7 @@ ul.ui-menu,
 }
 }
 
-@-moz-document url-prefix("https://portal.ujep.cz/") {
+@-moz-document url-prefix("https://portal.ujep.cz/"), regexp("https?://[^/]+/(portal/(studium|logout)|StagPortletsJSR168)([/?#].*)?") {
 /* === 10. RESPONZIVITA (MEDIA QUERIES) === */
 /* Poloviční obrazovka / menší notebook (901px – 1200px): zachování levého bočního menu v kompaktní šířce */
 @media screen and (max-width: 1200px) {
